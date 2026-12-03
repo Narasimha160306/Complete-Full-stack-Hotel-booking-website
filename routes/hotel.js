@@ -36,7 +36,7 @@ router.get("/new", isloggedIn, (req, res) => {
 
 router.get("/:id", isloggedIn, asyncWrap(async (req, res) => {
     let { id } = req.params;
-    let hotelInfo = await Hotel.findById(id).populate("reviews");
+    let hotelInfo = await Hotel.findById(id).populate("reviews").populate("owner");
     if (!hotelInfo) {
         req.flash("error", "The hotel doesn't exists.");
         res.redirect("/hotels");
@@ -49,6 +49,7 @@ router.get("/:id", isloggedIn, asyncWrap(async (req, res) => {
 
 router.post("/", isloggedIn, ServerHotelValidation, asyncWrap(async (req, res, next) => {
     let newHotelInfo = new Hotel(req.body);
+    newHotelInfo.owner = req.user._id;
     await newHotelInfo.save();
     req.flash("success", "New Hotel data was added successfully");
     res.redirect("/hotels");

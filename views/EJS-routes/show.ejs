@@ -11,6 +11,9 @@
                     <div class="card-body">
                         <p>
                         <p class="card-text show-text">
+                            Owned by : <%= hotelInfo.owner.username %>
+                        </p>
+                        <p class="card-text show-text">
                             <%= hotelInfo.description %>
                         </p>
                         &#8377;<%= hotelInfo.price.toLocaleString("en-IN") %> <br>
@@ -34,7 +37,8 @@
                 </div>
                 <hr>
                 <div class="m-3">
-                    <form action="/hotels/<%= hotelInfo._id %>/review" method="post" novalidate class="needs-validation">
+                    <form action="/hotels/<%= hotelInfo._id %>/review" method="post" novalidate
+                        class="needs-validation">
                         <h3>Leave a Review</h3>
                         <div class="mb-3">
                             <label for="rating" class="form-label">Rating</label>
@@ -65,7 +69,8 @@
                                     <%= review.rating %> star
                                 </div>
                             </div>
-                            <form action="/hotels/<%= hotelInfo._id %>/review/<%= review._id %>?_method=DELETE" class="mb-3" method="post">
+                            <form action="/hotels/<%= hotelInfo._id %>/review/<%= review._id %>?_method=DELETE"
+                                class="mb-3" method="post">
                                 <button class="btn btn-sm btn-dark">delete</button>
                             </form>
                         </div>
