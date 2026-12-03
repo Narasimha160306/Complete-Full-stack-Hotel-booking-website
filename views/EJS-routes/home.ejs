@@ -1,0 +1,27 @@
+<% layout("/layouts/boilerplate") %>
+    
+    <body>
+        <div class="card-container">
+            <% for( hotel of allHotels) { %>
+                <a href="/hotels/<%= hotel._id %>">
+                    <div class="card hotel-card" style="width: 18rem;">
+                        <img src="<%= hotel.image %>" class="card-img-top" alt="Hote Image">
+                        <div class="card-img-overlay"></div>
+                        <div class="card-body">
+                            <b>
+                                <p class="title"><%= hotel.title %></p>
+                            </b>
+                            <p class="card-text">
+                                <%= hotel.description %>
+                                    <span class="price">
+                                        &#8377; <%= hotel.price.toLocaleString("en-IN") %> / night
+                                    </span>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <% } %>
+        </div>
+
+    </body>

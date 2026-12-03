@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    list-style-type: none !important;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+}
+
+.navbar {
+    min-height: 5rem;
+    background-color: white;
+    margin-bottom: 10px;
+}
+
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: #222222 !important;
+}
+
+.hotel-card {
+    border: none !important;
+}
+
+.card-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    flex-basis: 100px;
+    flex-shrink: 1;
+    padding: 10px;
+}
+
+.card-container img {
+    height: 20rem;
+    border-radius: 1rem;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-img-overlay:hover {
+    opacity: 0.2;
+    background-color: white;
+    cursor: pointer;
+}
+
+.title {
+    font-size: 14px;
+}
+
+.card-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 10px;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: grey !important;
+}
+.show-text {
+    font-size:1rem !important;
+}
+
+.price {
+    color: #222222;
+}
+
+footer {
+    max-height: 7.25rem;
+    width: 100%;
+    background-color: #ebebeb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    gap: 15px;
+}
+
+.f-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.f-info a {
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info a:hover {
+    text-decoration: underline;
+}
+
+.f-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.sbtn {
+    background-color: #fe424d !important;
+    border:none !important;
+}
+
+.show-btn {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap:25px;
+}
+
+.show-img {
+    height:30vh;
+    border-radius: 1rem !important;
+    object-fit: cover !important;
+}

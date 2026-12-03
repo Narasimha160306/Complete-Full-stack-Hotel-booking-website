@@ -1,0 +1,29 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="row mt-3">
+            <div class="col-6 offset-3">
+                <h2 class="mb-3 mt-2">Login on WanderLust</h2>
+                <form action="/login" method="POST" novalidate class="needs-validation">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" name="username" placeholder="Enter Username" class="form-control"
+                            id="username" required>
+                        <div class="invalid-feedback">
+                            Enter valid Username.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" name="password" placeholder="Enter Username" class="form-control"
+                            id="password" required>
+                        <div class="invalid-feedback">
+                            Enter valid password.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mb-3">Submit</button>
+                </form>
+            </div>
+        </div>
+    </body>

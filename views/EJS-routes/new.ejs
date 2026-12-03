@@ -1,0 +1,59 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="row">
+            <div class="col-8 offset-2">
+                <h2 class="mb-3 mt-2">Add New Hotel</h2>
+                <form action="/hotels" method="POST" novalidate class="needs-validation">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Enter Hotel Name</label>
+                        <input type="text" name="title" placeholder="Enter Hotel Name" class="form-control" id="title"
+                            required>
+                        <div class="invalid-feedback">
+                            Enter valid Hotel Name.
+                        </div>
+                    </div>
+                    <div class="mb-3 ">
+                        <label for="image" class="form-label">Enter Image URL</label>
+                        <input type="text" name="image" placeholder="Enter Hotel image URL/link" class="form-control"
+                            id="image">
+                    </div>
+                    <div class="mb-3 ">
+                        <label for="about" class="form-label">Description</label>
+                        <textarea name="description" id="about" type="text" placeholder="About the Hotel"
+                            class="form-control" id="about" required></textarea>
+                        <div class="invalid-feedback">
+                            Enter valid Description.
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="Number" placeholder="Enter Price" class="form-control" id="price" name="price"
+                                required>
+                            <div class="invalid-feedback">
+                                Please Enter Valid Price.
+                            </div>
+                        </div>
+                        <div class="mb-2 col-md-8">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" name="country" placeholder="Enter country" class="form-control"
+                                id="country" required>
+                            <div class="invalid-feedback">
+                                Enter Valid Country Name.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3 ">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" name="location" placeholder="Enter Location" class="form-control"
+                            id="location" required>
+                        <div class="invalid-feedback">
+                            Enter Valid Location.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark mb-3">Add</button>
+                </form>
+            </div>
+        </div>
+    </body>

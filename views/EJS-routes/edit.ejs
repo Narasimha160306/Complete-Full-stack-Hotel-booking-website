@@ -1,0 +1,65 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="row mt-3">
+            <div class="col-8 offset-2">
+                <h1>
+                    Hotel <%= hotelData.title %>
+                </h1>
+                <form action="/hotels/<%= hotelData._id %>?_method=PATCH" method="post" novalidate
+                    class="needs-validation">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Hotel Name</label>
+                        <input type="text" name="title" value="<%= hotelData.title %>" id="title" class="form-control"
+                            required>
+                        <div class="invalid-feedback">
+                            Enter Valid Hotel Name.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Image URL</label>
+                        <input type="text" name="image" value="<%= hotelData.image %>" id="image" class="form-control"
+                            required>
+                        <div class="invalid-feedback">
+                            Enter Valid Image URL.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="about" class="form-label">Description</label>
+                        <textarea name="description" id="about" type="text" class="form-control"
+                            required><%= hotelData.description %></textarea>
+                        <div class="invalid-feedback">
+                            Enter Valid Description.
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-3 ">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" name="price" value="<%= hotelData.price %>" id="price"
+                                class="form-control" required>
+                            <div class="invalid-feedback">
+                                Enter Valid Price.
+                            </div>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" name="country" value="<%= hotelData.country %>" id="country"
+                                class="form-control" required>
+                            <div class="invalid-feedback">
+                                Enter Valid Country Name.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" name="location" value="<%= hotelData.location %>" id="location"
+                            class="form-control" required>
+                        <div class="invalid-feedback">
+                            Enter Valid Location.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark mb-3">Update</button>
+                </form>
+            </div>
+        </div>
+    </body>
