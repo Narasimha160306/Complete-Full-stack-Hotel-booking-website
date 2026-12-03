@@ -4,7 +4,7 @@ const Hotel = require("../models/hotel.js");
 const Review = require("../models/review.js");
 const reviewValidation = require("../utils/reviewServer.js");
 const asyncWrap = require("../utils/wrapAsync.js");
-
+const { isloggedIn }  = require("../utils/loggedIn.js");
 const ExpressError = require("../utils/ExpressError.js");
 
 
@@ -18,10 +18,11 @@ let ServerReviewValidation = (req, res, next) => {
     next();
 }
 
-router.post("/", ServerReviewValidation, asyncWrap(async (req, res) => {
+router.post("/", isloggedIn , ServerReviewValidation, asyncWrap(async (req, res) => {
 
     let { id } = req.params;
     let reviewData = new Review(req.body);
+    reviewData.author = req.user._id;
     let hotelData = await Hotel.findById(id);
     hotelData.reviews.push(reviewData);
     await reviewData.save();
@@ -33,7 +34,7 @@ router.post("/", ServerReviewValidation, asyncWrap(async (req, res) => {
 
 
 
-router.delete("/:reviewId", asyncWrap(async (req, res) => {
+router.delete("/:reviewId", isloggedIn ,asyncWrap(async (req, res) => {
     let { id, reviewId } = req.params;
     // Delete review_id review from reviews.
     await Review.findByIdAndDelete(reviewId);

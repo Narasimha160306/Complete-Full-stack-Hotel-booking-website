@@ -24,44 +24,48 @@
                 </div>
                 <div class="row mb-5">
                     <div class="col-8 show-btn d-flex flex-wrap gap-2">
-                        <form action="/hotels/<%= hotelInfo._id %>/edit" method="get">
-                            <button class="btn btn-dark sbtn">Edit</button>
-                        </form>
-                        <form action="/hotels/<%= hotelInfo._id %>/delete?_method=Delete" method="post">
-                            <button class="btn btn-dark sbtn">Delete</button>
-                        </form>
-                        <form action="/hotels" method="GET">
-                            <button class="btn btn-dark sbtn">Home Page</button>
-                        </form>
+                        <% if(currUser && currUser._id.equals(hotelInfo.owner._id)) {%>
+                            <form action="/hotels/<%= hotelInfo._id %>/edit" method="get">
+                                <button class="btn btn-dark sbtn">Edit</button>
+                            </form>
+                            <form action="/hotels/<%= hotelInfo._id %>/delete?_method=Delete" method="post">
+                                <button class="btn btn-dark sbtn">Delete</button>
+                            </form>
+                            <% } %>
+                                <form action="/hotels" method="GET">
+                                    <button class="btn btn-dark sbtn">Home Page</button>
+                                </form>
                     </div>
                 </div>
                 <hr>
                 <div class="m-3">
-                    <form action="/hotels/<%= hotelInfo._id %>/review" method="post" novalidate
-                        class="needs-validation">
-                        <h3>Leave a Review</h3>
-                        <div class="mb-3">
-                            <label for="rating" class="form-label">Rating</label>
-                            <input type="range" min="1" max="5" id="rating" name="rating" class="form-range">
-                        </div>
-                        <div class="mb-3">
-                            <label for="comment" class="form-label">Comments</label>
-                            <textarea name="content" id="commet" rows="5" cols="30" class="form-control"
-                                required></textarea>
-                            <div class="invalid-feedback">
-                                Enter comment
+                    <% if(currUser) {%>
+                        <form action="/hotels/<%= hotelInfo._id %>/review" method="post" novalidate
+                            class="needs-validation">
+                            <h3>Leave a Review</h3>
+                            <div class="mb-3">
+                                <label for="rating" class="form-label">Rating</label>
+                                <input type="range" min="1" max="5" id="rating" name="rating" class="form-range">
                             </div>
-                        </div>
-                        <button class="btn btn-outline-dark">Submit</button>
-                    </form>
+                            <div class="mb-3">
+                                <label for="comment" class="form-label">Comments</label>
+                                <textarea name="content" id="commet" rows="5" cols="30" class="form-control"
+                                    required></textarea>
+                                <div class="invalid-feedback">
+                                    Enter comment
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-dark">Submit</button>
+                        </form>
+                        <hr>
+                        <% } %>
                 </div>
-                <hr>
-                <h4>Reviews.</h4>
                 <div class="row">
+                    <h4>Reviews.</h4>
                     <% for( review of hotelInfo.reviews) { %>
                         <div class="card col-5 ms-5 mb-3">
                             <div class="card-body">
-                                <div class="card-title">John Doe</div>
+                                <div class="card-title">@<%= review.author.username %></div>
                                 <div class="card-text">
                                     <%= review.content %>
                                 </div>

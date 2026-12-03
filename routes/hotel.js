@@ -1,23 +1,15 @@
 const express = require("express");
 const Hotel = require("../models/hotel.js");
 const asyncWrap = require("../utils/wrapAsync.js");
-const joiHotelValidation = require("../utils/ServerSide.js");
-const ExpressError = require("../utils/ExpressError.js");
 const { isloggedIn } = require("../utils/loggedIn.js");
+const ServerHotelValidation = require("../utils/serverSideValidation.js");
+const isOwner = require("../utils/isOwner.js");
+
 
 const router = express.Router({ mergeParams: true });
 
-// Hotel validation middleware form server side using Joi.
-let ServerHotelValidation = (req, res, next) => {
-    let { error } = joiHotelValidation.validate(req.body);
-    if (error) {
-        return next(new ExpressError(400, error.message));
-    }
-    next();
-};
-
-
 // Hotels routes.
+
 //Get All Hotels.
 
 router.get("/", asyncWrap(async (req, res) => {
@@ -34,9 +26,16 @@ router.get("/new", isloggedIn, (req, res) => {
 
 // GET a particular Hotel information.
 
-router.get("/:id", isloggedIn, asyncWrap(async (req, res) => {
+router.get("/:id", asyncWrap(async (req, res) => {
     let { id } = req.params;
-    let hotelInfo = await Hotel.findById(id).populate("reviews").populate("owner");
+    let hotelInfo = await Hotel.findById(id)
+        .populate({
+            path: "reviews",
+            populate: {
+                path: "author"
+            }
+        }).populate("owner");
+
     if (!hotelInfo) {
         req.flash("error", "The hotel doesn't exists.");
         res.redirect("/hotels");
@@ -57,7 +56,7 @@ router.post("/", isloggedIn, ServerHotelValidation, asyncWrap(async (req, res, n
 
 // GET a form to edit the details of particular hotel.
 
-router.get("/:id/edit", isloggedIn, asyncWrap(async (req, res) => {
+router.get("/:id/edit", isloggedIn, isOwner, asyncWrap(async (req, res) => {
     let { id } = req.params;
     let hotelData = await Hotel.findById(id);
     if (!hotelData) {
@@ -70,7 +69,7 @@ router.get("/:id/edit", isloggedIn, asyncWrap(async (req, res) => {
 
 // Update the particular hotel information obtained from /hotel/:id/edit route.
 
-router.patch("/:id", ServerHotelValidation, isloggedIn, asyncWrap(async (req, res) => {
+router.patch("/:id", isloggedIn, isOwner, ServerHotelValidation, asyncWrap(async (req, res) => {
     let { id } = req.params;
     let updatedHotelData = req.body;
     await Hotel.findByIdAndUpdate(id, { ...updatedHotelData }, { runValidators: true });
@@ -80,7 +79,7 @@ router.patch("/:id", ServerHotelValidation, isloggedIn, asyncWrap(async (req, re
 
 // DELETE a particular hotel from DB.
 
-router.delete("/:id/delete", isloggedIn, asyncWrap(async (req, res) => {
+router.delete("/:id/delete", isloggedIn, isOwner, asyncWrap(async (req, res) => {
     let { id } = req.params;
     await Hotel.findByIdAndDelete(id);
     req.flash("success", "Hotel was deleted successfully");
