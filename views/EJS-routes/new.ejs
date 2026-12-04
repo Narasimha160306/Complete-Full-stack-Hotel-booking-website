@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-8 offset-2">
                 <h2 class="mb-3 mt-2">Add New Hotel</h2>
-                <form action="/hotels" method="POST" novalidate class="needs-validation">
+                <form action="/hotels" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="title" class="form-label">Enter Hotel Name</label>
                         <input type="text" name="title" placeholder="Enter Hotel Name" class="form-control" id="title"
@@ -13,10 +13,14 @@
                             Enter valid Hotel Name.
                         </div>
                     </div>
-                    <div class="mb-3 ">
+                    <!-- <div class="mb-3 ">
                         <label for="image" class="form-label">Enter Image URL</label>
                         <input type="text" name="image" placeholder="Enter Hotel image URL/link" class="form-control"
                             id="image">
+                    </div> -->
+                    <div class="mb-3 ">
+                        <label for="image" class="form-label">Upload Image</label>
+                        <input type="file" name="image" class="form-control" id="image">
                     </div>
                     <div class="mb-3 ">
                         <label for="about" class="form-label">Description</label>

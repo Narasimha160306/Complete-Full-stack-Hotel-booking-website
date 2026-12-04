@@ -4,14 +4,21 @@ const asyncWrap = require("../utils/wrapAsync.js");
 const { isloggedIn } = require("../utils/loggedIn.js");
 const ServerHotelValidation = require("../utils/serverSideValidation.js");
 const isOwner = require("../utils/isOwner.js");
-
 const hotelController = require("../controllers/hotelController.js");
-
 const router = express.Router({ mergeParams: true });
+
+const {storage} = require("../cloudinaryConfig.js");
+const multer  = require('multer');
+const upload = multer({ storage });
+
+
 
 router.route("/")
     .get(asyncWrap(hotelController.index))
-    .post(isloggedIn, ServerHotelValidation, asyncWrap(hotelController.createHotel))
+    // .post(isloggedIn, ServerHotelValidation, asyncWrap(hotelController.createHotel))
+    .post(upload.single("image"), (req, res) => {
+        res.send(req.file);
+    })
 
 
 router.get("/new", isloggedIn, hotelController.renderNewForm);
