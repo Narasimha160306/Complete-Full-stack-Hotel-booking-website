@@ -14,9 +14,8 @@ const hotelSchema = new Schema({
         maxLength: 300
     },
     image: {
-        type: String,
-        default: "https://images.unsplash.com/photo-1784871258626-6b805440c3dc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDE1fEZ6bzN6dU9ITjZ3fHxlbnwwfHx8fHw%3D",
-        set: (v) => v === "" ? "https://images.unsplash.com/photo-1784871258626-6b805440c3dc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDE1fEZ6bzN6dU9ITjZ3fHxlbnwwfHx8fHw%3D" : v
+        url: String,
+        filepath: String
     },
     price: {
         type: Number,

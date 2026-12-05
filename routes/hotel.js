@@ -15,17 +15,15 @@ const upload = multer({ storage });
 
 router.route("/")
     .get(asyncWrap(hotelController.index))
-    // .post(isloggedIn, ServerHotelValidation, asyncWrap(hotelController.createHotel))
-    .post(upload.single("image"), (req, res) => {
-        res.send(req.file);
-    })
+    .post(isloggedIn, upload.single("image"), ServerHotelValidation, asyncWrap(hotelController.createHotel))
+
 
 
 router.get("/new", isloggedIn, hotelController.renderNewForm);
 
 router.route("/:id")
     .get(asyncWrap(hotelController.getHotelDetails))
-    .patch(isloggedIn, isOwner, ServerHotelValidation, asyncWrap(hotelController.updateHotelDetails));
+    .patch(isloggedIn, isOwner,  upload.single("image"), ServerHotelValidation, asyncWrap(hotelController.updateHotelDetails));
 
 router.get("/:id/edit", isloggedIn, isOwner, asyncWrap(hotelController.editHotelForm));
 router.delete("/:id/delete", isloggedIn, isOwner, asyncWrap(hotelController.destroyHotel));

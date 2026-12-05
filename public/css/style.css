@@ -131,7 +131,15 @@ footer {
 }
 
 .show-img {
-    height:30vh;
+    height: 45vh;
+    width:65% !important;
     border-radius: 1rem !important;
+    object-fit: cover;
+}
+
+
+.preview-image {
+    height: 16rem;
+    border-radius: 0.2rem;
     object-fit: cover !important;
 }

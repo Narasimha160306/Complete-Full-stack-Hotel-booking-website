@@ -6,9 +6,10 @@
                 <h1 class="mt-3">
                     <%= hotelInfo.title %>
                 </h1>
-                <div class="card mt-3 hotel-card">
-                    <img src="<%= hotelInfo.image %>" class="card-img-top show-img" alt="Hotel Image">
-                    <div class="card-body">
+                <div class="card mt-3 hotel-card ">
+                    <img src="<%= hotelInfo.image.url %>" class="card-img-top show-img" alt="Hotel Image">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body ">
                         <p>
                         <p class="card-text show-text">
                             Owned by : <%= hotelInfo.owner.username %>

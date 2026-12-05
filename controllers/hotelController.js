@@ -31,6 +31,9 @@ module.exports.getHotelDetails = async (req, res) => {
 
 module.exports.createHotel = async (req, res, next) => {
     let newHotelInfo = new Hotel(req.body);
+    const url = req.file.path;
+    const filename = req.file.filename;
+    newHotelInfo.image = { url, filename };
     newHotelInfo.owner = req.user._id;
     await newHotelInfo.save();
     req.flash("success", "New Hotel data was added successfully");
@@ -50,8 +53,18 @@ module.exports.editHotelForm = async (req, res) => {
 
 module.exports.updateHotelDetails = async (req, res) => {
     let { id } = req.params;
+
     let updatedHotelData = req.body;
-    await Hotel.findByIdAndUpdate(id, { ...updatedHotelData }, { runValidators: true });
+
+    let newHotelData = await Hotel.findByIdAndUpdate(id, { ...updatedHotelData });
+
+    if (typeof req.file !== "undefined") {
+        const url = req.file.path;
+        const filename = req.file.filename;
+        newHotelData.image = { url, filename };
+        await newHotelData.save();
+    }
+
     req.flash("success", "hotel data was updated.");
     res.redirect(`/hotels/${id}`);
 }

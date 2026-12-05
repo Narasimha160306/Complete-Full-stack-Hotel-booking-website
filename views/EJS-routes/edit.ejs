@@ -7,7 +7,7 @@
                     Hotel <%= hotelData.title %>
                 </h1>
                 <form action="/hotels/<%= hotelData._id %>?_method=PATCH" method="post" novalidate
-                    class="needs-validation">
+                    class="needs-validation" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="title" class="form-label">Hotel Name</label>
                         <input type="text" name="title" value="<%= hotelData.title %>" id="title" class="form-control"
@@ -16,12 +16,15 @@
                             Enter Valid Hotel Name.
                         </div>
                     </div>
+                     <div class="mb-3">
+                        <p>Original Image</p>
+                        <img src="<%= hotelData.image.url %>" class="preview-image">
+                    </div>
                     <div class="mb-3">
-                        <label for="image" class="form-label">Image URL</label>
-                        <input type="text" name="image" value="<%= hotelData.image %>" id="image" class="form-control"
-                            required>
+                        <label for="image" class="form-label">Upload New Image.</label>
+                        <input type="file" name="image" id="image" class="form-control">
                         <div class="invalid-feedback">
-                            Enter Valid Image URL.
+                            Enter Valid Image.
                         </div>
                     </div>
                     <div class="mb-3">
